@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Login Detection System - Settings</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <div class="sidebar-title">Fraud Detection</div>
+                    <div class="sidebar-subtitle">Security System</div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="devices.html"><i class="fas fa-laptop"></i> Devices</a></li>
+                    <li><a href="login-history.html"><i class="fas fa-history"></i> Login History</a></li>
+                    <li><a href="fraud-rules.html"><i class="fas fa-cogs"></i> Fraud Rules</a></li>
+                    <li><a href="fraud-alerts.html"><i class="fas fa-exclamation-triangle"></i> Fraud Alerts</a></li>
+                    <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <!-- <li><a href="settings.html" class="active"><i class="fas fa-cog"></i> Settings</a></li> -->
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <nav class="top-navbar">
+                <div class="navbar-brand">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <span>Fraud Login Detection System</span>
+                </div>
+                
+                <div class="navbar-menu">
+                    <div class="navbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <div class="navbar-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0066cc&color=fff" alt="Profile">
+                        <div class="navbar-profile-info">
+                            <span class="navbar-profile-name" id="profileName">Admin User</span>
+                            <span class="navbar-profile-role">Administrator</span>
+                        </div>
+                    </div>
+                    
+                    <button class="navbar-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">Security Settings</h1>
+                    <p class="page-subtitle">Configure system security preferences</p>
+                </div>
+                
+                <!-- Success/Error Message -->
+                <div class="message message-success" id="successMessage">
+                    <i class="fas fa-check-circle"></i> <span id="successMessageText"></span>
+                </div>
+                
+                <!-- Settings Section -->
+                <div class="settings-section">
+                    <h3 style="margin-bottom: 25px; color: var(--text-dark);"><i class="fas fa-shield-alt"></i> Security Configuration</h3>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Enable OTP Verification</div>
+                            <div class="settings-description">Require One-Time Password for sensitive operations</div>
+                        </div>
+                        <div class="settings-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enableOTP" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Enable Email Alerts</div>
+                            <div class="settings-description">Send email notifications for security events</div>
+                        </div>
+                        <div class="settings-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enableEmailAlerts" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Enable SMS Alerts</div>
+                            <div class="settings-description">Send SMS notifications for critical alerts</div>
+                        </div>
+                        <div class="settings-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enableSMSAlerts">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Maximum Failed Login Attempts</div>
+                            <div class="settings-description">Number of failed attempts before account lockout</div>
+                        </div>
+                        <div class="settings-control">
+                            <input type="number" id="maxFailedAttempts" value="5" min="1" max="10" style="width: 80px; padding: 8px; border: 1px solid var(--medium-gray); border-radius: var(--border-radius);">
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Session Timeout (minutes)</div>
+                            <div class="settings-description">Auto-logout after period of inactivity</div>
+                        </div>
+                        <div class="settings-control">
+                            <input type="number" id="sessionTimeout" value="30" min="5" max="120" style="width: 80px; padding: 8px; border: 1px solid var(--medium-gray); border-radius: var(--border-radius);">
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Enable Two-Factor Authentication</div>
+                            <div class="settings-description">Require 2FA for all user logins</div>
+                        </div>
+                        <div class="settings-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enable2FA">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Enable IP Whitelist</div>
+                            <div class="settings-description">Restrict access to whitelisted IP addresses only</div>
+                        </div>
+                        <div class="settings-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enableIPWhitelist">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item">
+                        <div>
+                            <div class="settings-label">Enable Geolocation Tracking</div>
+                            <div class="settings-description">Track and verify user login locations</div>
+                        </div>
+                        <div class="settings-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enableGeoTracking" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-item" style="border-bottom: none;">
+                        <div>
+                            <div class="settings-label">Password Complexity Requirements</div>
+                            <div class="settings-description">Enforce strong password policies</div>
+                        </div>
+                        <div class="settings-control">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="enablePasswordComplexity" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="form-actions" style="margin-top: 30px;">
+                    <button class="btn btn-primary" id="saveSettingsBtn">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                    <button class="btn btn-secondary" id="resetSettingsBtn">
+                        <i class="fas fa-undo"></i> Reset to Default
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/settings.js"></script>
+</body>
+</html>

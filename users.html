@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Login Detection System - User Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <div class="sidebar-title">Fraud Detection</div>
+                    <div class="sidebar-subtitle">Security System</div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="users.html" class="active"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="devices.html"><i class="fas fa-laptop"></i> Devices</a></li>
+                    <li><a href="login-history.html"><i class="fas fa-history"></i> Login History</a></li>
+                    <li><a href="fraud-rules.html"><i class="fas fa-cogs"></i> Fraud Rules</a></li>
+                    <li><a href="fraud-alerts.html"><i class="fas fa-exclamation-triangle"></i> Fraud Alerts</a></li>
+                    <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <!-- <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li> -->
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <nav class="top-navbar">
+                <div class="navbar-brand">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <span>Fraud Login Detection System</span>
+                </div>
+                
+                <div class="navbar-menu">
+                    <div class="navbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <div class="navbar-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0066cc&color=fff" alt="Profile">
+                        <div class="navbar-profile-info">
+                            <span class="navbar-profile-name" id="profileName">Admin User</span>
+                            <span class="navbar-profile-role">Administrator</span>
+                        </div>
+                    </div>
+                    
+                    <button class="navbar-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">Manage Users</h1>
+                    <p class="page-subtitle">Add, edit, and manage system users</p>
+                </div>
+                
+                <!-- Success/Error Message -->
+                <div class="message message-success" id="successMessage">
+                    <i class="fas fa-check-circle"></i> <span id="successMessageText"></span>
+                </div>
+                
+                <!-- User Form -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user-plus"></i> User Form</h3>
+                    <form id="userForm">
+                        <input type="hidden" id="userId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="username">Username *</label>
+                                <input type="text" id="username" name="username" placeholder="Enter username">
+                                <div class="error-message" id="usernameError">Username is required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Enter full name">
+                                <div class="error-message" id="fullNameError">Full name is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" placeholder="Enter email">
+                                <div class="error-message" id="emailError">Email is required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter phone number">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">Password *</label>
+                                <input type="password" id="password" name="password" placeholder="Enter password">
+                                <div class="error-message" id="passwordError">Password is required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="role">Role *</label>
+                                <select id="role" name="role">
+                                    <option value="">Select Role</option>
+                                    <option value="Admin">Admin</option>
+                                    <option value="Security Officer">Security Officer</option>
+                                    <option value="User">User</option>
+                                </select>
+                                <div class="error-message" id="roleError">Role is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="status">Status *</label>
+                                <select id="status" name="status">
+                                    <option value="">Select Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Locked">Locked</option>
+                                </select>
+                                <div class="error-message" id="statusError">Status is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-plus"></i> Add User
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="clearBtn">
+                                <i class="fas fa-undo"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- User Table -->
+                <div class="table-section">
+                    <h3><i class="fas fa-table"></i> User List</h3>
+                    <div class="table-actions">
+                        <div class="table-search">
+                            <input type="text" id="searchUser" placeholder="Search users...">
+                            <button class="btn btn-primary" id="searchBtn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- Table rows will be rendered by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Confirmation Dialog -->
+    <div class="confirm-dialog" id="confirmDialog">
+        <div class="confirm-dialog-box">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h3>
+            <p>Are you sure you want to delete this user? This action cannot be undone.</p>
+            <div class="confirm-dialog-buttons">
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/users.js"></script>
+</body>
+</html>

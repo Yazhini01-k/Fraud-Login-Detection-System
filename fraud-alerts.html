@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Login Detection System - Fraud Alerts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <div class="sidebar-title">Fraud Detection</div>
+                    <div class="sidebar-subtitle">Security System</div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="devices.html"><i class="fas fa-laptop"></i> Devices</a></li>
+                    <li><a href="login-history.html"><i class="fas fa-history"></i> Login History</a></li>
+                    <li><a href="fraud-rules.html"><i class="fas fa-cogs"></i> Fraud Rules</a></li>
+                    <li><a href="fraud-alerts.html" class="active"><i class="fas fa-exclamation-triangle"></i> Fraud Alerts</a></li>
+                    <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <!-- <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li> -->
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <nav class="top-navbar">
+                <div class="navbar-brand">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <span>Fraud Login Detection System</span>
+                </div>
+                
+                <div class="navbar-menu">
+                    <div class="navbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <div class="navbar-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0066cc&color=fff" alt="Profile">
+                        <div class="navbar-profile-info">
+                            <span class="navbar-profile-name" id="profileName">Admin User</span>
+                            <span class="navbar-profile-role">Administrator</span>
+                        </div>
+                    </div>
+                    
+                    <button class="navbar-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">Fraud Alerts</h1>
+                    <p class="page-subtitle">Monitor and manage fraud detection alerts</p>
+                </div>
+                
+                <!-- Success/Error Message -->
+                <div class="message message-success" id="successMessage">
+                    <i class="fas fa-check-circle"></i> <span id="successMessageText"></span>
+                </div>
+                
+                <!-- Fraud Alerts Form -->
+                <div class="form-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Fraud Alert Form</h3>
+                    <form id="fraudAlertForm">
+                        <input type="hidden" id="alertId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="username">Username *</label>
+                                <input type="text" id="username" name="username" placeholder="Enter username">
+                                <div class="error-message" id="usernameError">Username is required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="alertType">Alert Type *</label>
+                                <input type="text" id="alertType" name="alertType" placeholder="Enter alert type">
+                                <div class="error-message" id="alertTypeError">Alert type is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="riskLevel">Risk Level *</label>
+                                <select id="riskLevel" name="riskLevel">
+                                    <option value="">Select Risk Level</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                                <div class="error-message" id="riskLevelError">Risk level is required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="alertDate">Alert Date *</label>
+                                <input type="date" id="alertDate" name="alertDate">
+                                <div class="error-message" id="alertDateError">Alert date is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="description">Description *</label>
+                                <textarea id="description" name="description" rows="3" placeholder="Enter alert description"></textarea>
+                                <div class="error-message" id="descriptionError">Description is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="status">Status *</label>
+                                <select id="status" name="status">
+                                    <option value="">Select Status</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Resolved">Resolved</option>
+                                </select>
+                                <div class="error-message" id="statusError">Status is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-plus"></i> Add Alert
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="clearBtn">
+                                <i class="fas fa-undo"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Fraud Alerts Table -->
+                <div class="table-section">
+                    <h3><i class="fas fa-table"></i> Fraud Alerts List</h3>
+                    <div class="table-actions">
+                        <div class="table-search">
+                            <input type="text" id="searchAlert" placeholder="Search alerts...">
+                            <button class="btn btn-primary" id="searchBtn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Alert Type</th>
+                                    <th>Risk Level</th>
+                                    <th>Description</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fraudAlertTableBody">
+                                <!-- Table rows will be rendered by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Confirmation Dialog -->
+    <div class="confirm-dialog" id="confirmDialog">
+        <div class="confirm-dialog-box">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h3>
+            <p>Are you sure you want to delete this fraud alert? This action cannot be undone.</p>
+            <div class="confirm-dialog-buttons">
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/fraud-alerts.js"></script>
+</body>
+</html>

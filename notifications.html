@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Login Detection System - Notifications</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <div class="sidebar-title">Fraud Detection</div>
+                    <div class="sidebar-subtitle">Security System</div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="devices.html"><i class="fas fa-laptop"></i> Devices</a></li>
+                    <li><a href="login-history.html"><i class="fas fa-history"></i> Login History</a></li>
+                    <li><a href="fraud-rules.html"><i class="fas fa-cogs"></i> Fraud Rules</a></li>
+                    <li><a href="fraud-alerts.html"><i class="fas fa-exclamation-triangle"></i> Fraud Alerts</a></li>
+                    <li><a href="notifications.html" class="active"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <!-- <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li> -->
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <nav class="top-navbar">
+                <div class="navbar-brand">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <span>Fraud Login Detection System</span>
+                </div>
+                
+                <div class="navbar-menu">
+                    <div class="navbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <div class="navbar-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0066cc&color=fff" alt="Profile">
+                        <div class="navbar-profile-info">
+                            <span class="navbar-profile-name" id="profileName">Admin User</span>
+                            <span class="navbar-profile-role">Administrator</span>
+                        </div>
+                    </div>
+                    
+                    <button class="navbar-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">Notifications</h1>
+                    <p class="page-subtitle">Send and manage system notifications</p>
+                </div>
+                
+                <!-- Success/Error Message -->
+                <div class="message message-success" id="successMessage">
+                    <i class="fas fa-check-circle"></i> <span id="successMessageText"></span>
+                </div>
+                
+                <!-- Notifications Form -->
+                <div class="form-section">
+                    <h3><i class="fas fa-bell"></i> Notification Form</h3>
+                    <form id="notificationForm">
+                        <input type="hidden" id="notificationId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="username">Username *</label>
+                                <input type="text" id="username" name="username" placeholder="Enter username">
+                                <div class="error-message" id="usernameError">Username is required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="notificationTitle">Notification Title *</label>
+                                <input type="text" id="notificationTitle" name="notificationTitle" placeholder="Enter notification title">
+                                <div class="error-message" id="notificationTitleError">Title is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Enter notification message"></textarea>
+                                <div class="error-message" id="messageError">Message is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="notificationDate">Notification Date *</label>
+                                <input type="date" id="notificationDate" name="notificationDate">
+                                <div class="error-message" id="notificationDateError">Date is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-paper-plane"></i> Send Notification
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="clearBtn">
+                                <i class="fas fa-undo"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Notifications Table -->
+                <div class="table-section">
+                    <h3><i class="fas fa-table"></i> Notifications List</h3>
+                    <div class="table-actions">
+                        <div class="table-search">
+                            <input type="text" id="searchNotification" placeholder="Search notifications...">
+                            <button class="btn btn-primary" id="searchBtn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Title</th>
+                                    <th>Message</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="notificationTableBody">
+                                <!-- Table rows will be rendered by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Confirmation Dialog -->
+    <div class="confirm-dialog" id="confirmDialog">
+        <div class="confirm-dialog-box">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h3>
+            <p>Are you sure you want to delete this notification? This action cannot be undone.</p>
+            <div class="confirm-dialog-buttons">
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/notifications.js"></script>
+</body>
+</html>

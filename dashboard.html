@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Login Detection System - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <div class="sidebar-title">Fraud Detection</div>
+                    <div class="sidebar-subtitle">Security System</div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="devices.html"><i class="fas fa-laptop"></i> Devices</a></li>
+                    <li><a href="login-history.html"><i class="fas fa-history"></i> Login History</a></li>
+                    <li><a href="fraud-rules.html"><i class="fas fa-cogs"></i> Fraud Rules</a></li>
+                    <li><a href="fraud-alerts.html"><i class="fas fa-exclamation-triangle"></i> Fraud Alerts</a></li>
+                    <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <!-- <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li> -->
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <nav class="top-navbar">
+                <div class="navbar-brand">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <span>Fraud Login Detection System</span>
+                </div>
+                
+                <div class="navbar-menu">
+                    <div class="navbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <div class="navbar-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0066cc&color=fff" alt="Profile">
+                        <div class="navbar-profile-info">
+                            <span class="navbar-profile-name" id="profileName">Admin User</span>
+                            <span class="navbar-profile-role">Administrator</span>
+                        </div>
+                    </div>
+                    
+                    <button class="navbar-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Overview of system security metrics and activities</p>
+                </div>
+                
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-title">Total Users</div>
+                        <div class="card-value" id="totalUsers">0</div>
+                        <div class="card-trend up"><i class="fas fa-arrow-up"></i> +12% this month</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon green">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="card-title">Total Devices</div>
+                        <div class="card-value" id="totalDevices">0</div>
+                        <div class="card-trend up"><i class="fas fa-arrow-up"></i> +8% this month</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon cyan">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="card-title">Total Login Records</div>
+                        <div class="card-value" id="totalLogins">0</div>
+                        <div class="card-trend up"><i class="fas fa-arrow-up"></i> +25% this month</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon red">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="card-title">Failed Login Attempts</div>
+                        <div class="card-value" id="failedLogins">0</div>
+                        <div class="card-trend down"><i class="fas fa-arrow-down"></i> -5% this month</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon orange">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="card-title">Fraud Detection Rules</div>
+                        <div class="card-value" id="totalRules">0</div>
+                        <div class="card-trend up"><i class="fas fa-arrow-up"></i> Active</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon purple">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-title">Fraud Alerts</div>
+                        <div class="card-value" id="totalAlerts">0</div>
+                        <div class="card-trend down"><i class="fas fa-arrow-down"></i> -10% this month</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon gray">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="card-title">Notifications</div>
+                        <div class="card-value" id="totalNotifications">0</div>
+                        <div class="card-trend up"><i class="fas fa-arrow-up"></i> Recent</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-icon green">
+                            <i class="fas fa-signal"></i>
+                        </div>
+                        <div class="card-title">Active Sessions</div>
+                        <div class="card-value" id="activeSessions">0</div>
+                        <div class="card-trend up"><i class="fas fa-arrow-up"></i> Current</div>
+                    </div>
+                </div>
+                
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Login Status Chart</h3>
+                        <div class="bar-chart" id="loginStatusChart">
+                            <!-- Chart will be rendered by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Fraud Alert Chart</h3>
+                        <div class="bar-chart" id="fraudAlertChart">
+                            <!-- Chart will be rendered by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tables Section -->
+                <div class="tables-section">
+                    <div class="table-card">
+                        <h3><i class="fas fa-history"></i> Recent Login Activity</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Device</th>
+                                        <th>Location</th>
+                                        <th>Login Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentLoginTable">
+                                    <!-- Table rows will be rendered by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="table-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Recent Fraud Alerts</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Alert Type</th>
+                                        <th>Risk Level</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentAlertTable">
+                                    <!-- Table rows will be rendered by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

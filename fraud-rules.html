@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Login Detection System - Fraud Rules</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div>
+                    <div class="sidebar-title">Fraud Detection</div>
+                    <div class="sidebar-subtitle">Security System</div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="devices.html"><i class="fas fa-laptop"></i> Devices</a></li>
+                    <li><a href="login-history.html"><i class="fas fa-history"></i> Login History</a></li>
+                    <li><a href="fraud-rules.html" class="active"><i class="fas fa-cogs"></i> Fraud Rules</a></li>
+                    <li><a href="fraud-alerts.html"><i class="fas fa-exclamation-triangle"></i> Fraud Alerts</a></li>
+                    <li><a href="notifications.html"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <nav class="top-navbar">
+                <div class="navbar-brand">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <span>Fraud Login Detection System</span>
+                </div>
+                
+                <div class="navbar-menu">
+                    <div class="navbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <div class="navbar-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0066cc&color=fff" alt="Profile">
+                        <div class="navbar-profile-info">
+                            <span class="navbar-profile-name" id="profileName">Admin User</span>
+                            <span class="navbar-profile-role">Administrator</span>
+                        </div>
+                    </div>
+                    
+                    <button class="navbar-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">Fraud Detection Rules</h1>
+                    <p class="page-subtitle">Configure and manage fraud detection rules</p>
+                </div>
+                
+                <!-- Success/Error Message -->
+                <div class="message message-success" id="successMessage">
+                    <i class="fas fa-check-circle"></i> <span id="successMessageText"></span>
+                </div>
+                
+                <!-- Fraud Rules Form -->
+                <div class="form-section">
+                    <h3><i class="fas fa-cogs"></i> Fraud Rule Form</h3>
+                    <form id="fraudRuleForm">
+                        <input type="hidden" id="ruleId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ruleName">Rule Name *</label>
+                                <input type="text" id="ruleName" name="ruleName" placeholder="Enter rule name">
+                                <div class="error-message" id="ruleNameError">Rule name is required</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="thresholdValue">Threshold Value *</label>
+                                <input type="number" id="thresholdValue" name="thresholdValue" placeholder="Enter threshold value" min="1">
+                                <div class="error-message" id="thresholdValueError">Threshold value is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="description">Description *</label>
+                                <textarea id="description" name="description" rows="3" placeholder="Enter rule description"></textarea>
+                                <div class="error-message" id="descriptionError">Description is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="action">Action *</label>
+                                <select id="action" name="action">
+                                    <option value="">Select Action</option>
+                                    <option value="Lock Account">Lock Account</option>
+                                    <option value="Generate Alert">Generate Alert</option>
+                                    <option value="Send OTP">Send OTP</option>
+                                    <option value="Email Notification">Email Notification</option>
+                                </select>
+                                <div class="error-message" id="actionError">Action is required</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-plus"></i> Add Rule
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="clearBtn">
+                                <i class="fas fa-undo"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Sample Rules Info -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-blue);"><i class="fas fa-info-circle"></i> Sample Rules</h3>
+                    <ul style="list-style: disc; padding-left: 20px; color: var(--dark-gray);">
+                        <li style="margin-bottom: 10px;"><strong>Multiple Failed Login:</strong> Threshold = 5, Action = Lock Account</li>
+                        <li style="margin-bottom: 10px;"><strong>Login From New Device:</strong> Action = Send Alert</li>
+                        <li style="margin-bottom: 10px;"><strong>Login From Unknown Location:</strong> Action = OTP Verification</li>
+                        <li><strong>Impossible Travel Login:</strong> Action = Lock Account</li>
+                    </ul>
+                </div>
+                
+                <!-- Fraud Rules Table -->
+                <div class="table-section">
+                    <h3><i class="fas fa-table"></i> Fraud Rules List</h3>
+                    <div class="table-actions">
+                        <div class="table-search">
+                            <input type="text" id="searchRule" placeholder="Search rules...">
+                            <button class="btn btn-primary" id="searchBtn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rule Name</th>
+                                    <th>Description</th>
+                                    <th>Threshold</th>
+                                    <th>Action</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fraudRuleTableBody">
+                                <!-- Table rows will be rendered by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Confirmation Dialog -->
+    <div class="confirm-dialog" id="confirmDialog">
+        <div class="confirm-dialog-box">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h3>
+            <p>Are you sure you want to delete this fraud rule? This action cannot be undone.</p>
+            <div class="confirm-dialog-buttons">
+                <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                <button class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/fraud-rules.js"></script>
+</body>
+</html>
